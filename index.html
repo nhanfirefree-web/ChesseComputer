@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheeseComputer - Hệ thống Quản lý Toàn diện</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER CÔNG KHAI -->
+    <header class="public-header" id="public-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fa-solid fa-computer"></i>
+                <span>CheeseComputer</span>
+            </div>
+            <nav class="public-nav">
+                <a href="#" data-view="view-public-store"><i class="fa-solid fa-store"></i> Cửa hàng</a>
+                <a href="#" data-view="view-public-about"><i class="fa-solid fa-info-circle"></i> Giới thiệu</a>
+                <a href="#" data-view="view-public-contact"><i class="fa-solid fa-phone"></i> Liên hệ</a>
+                <a href="#" data-action="show-login-modal" class="login-btn"><i class="fa-solid fa-sign-in-alt"></i> Đăng nhập</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SIDEBAR CHO KHÁCH HÀNG CÁ NHÂN -->
+    <aside class="sidebar" id="sidebar-personal" style="display: none;">
+        <div class="brand">
+            <h2><i class="fa-solid fa-computer"></i> CheeseComputer</h2>
+            <div class="user-role">Khách hàng cá nhân</div>
+        </div>
+
+        <nav class="system-menu">
+            <details class="module" open>
+                <summary>Khối Quản lý TK cá nhân</summary>
+                <ul>
+                    <li><a href="#" data-view="view-profile"><i class="fa-solid fa-user-pen"></i> Thay đổi thông tin cá nhân</a></li>
+                    <li><a href="#" data-action="show-modal" data-modal="modal-cancel-account" class="danger-link"><i class="fa-solid fa-user-xmark"></i> Hủy tài khoản</a></li>
+                </ul>
+            </details>
+
+            <details class="module" open>
+                <summary>Khối Nghiệp vụ chính</summary>
+                <ul>
+                    <li><a href="#" data-view="view-store-front"><i class="fa-solid fa-store"></i> Tìm kiếm & Xem sản phẩm</a></li>
+                    <li><a href="#" data-action="go-cart"><i class="fa-solid fa-cart-plus"></i> Xem giỏ hàng (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="#" data-view="view-pre-order"><i class="fa-solid fa-clock-rotate-left"></i> Đặt trước sản phẩm</a></li>
+                    <li><a href="#" data-view="view-checkout"><i class="fa-solid fa-credit-card"></i> Đặt hàng & Thanh toán</a></li>
+                    <li><a href="#" data-view="view-warranty"><i class="fa-solid fa-screwdriver-wrench"></i> Yêu cầu bảo hành</a></li>
+                    <li><a href="#" data-view="view-chat-support"><i class="fa-solid fa-headset"></i> Tư vấn trực tuyến</a></li>
+                    <li><a href="#" data-view="view-order-history"><i class="fa-solid fa-history"></i> Lịch sử đơn hàng</a></li>
+                </ul>
+            </details>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" data-action="logout"><i class="fa-solid fa-sign-out-alt"></i> Đăng xuất</button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- SIDEBAR CHO KHÁCH HÀNG DOANH NGHIỆP -->
+    <aside class="sidebar" id="sidebar-business" style="display: none;">
+        <div class="brand">
+            <h2><i class="fa-solid fa-building"></i> CheeseComputer</h2>
+            <div class="user-role">Khách hàng doanh nghiệp</div>
+        </div>
+
+        <nav class="system-menu">
+            <details class="module" open>
+                <summary>Khối Quản lý TK doanh nghiệp</summary>
+                <ul>
+                    <li><a href="#" data-view="view-business-profile"><i class="fa-solid fa-building"></i> Thông tin doanh nghiệp</a></li>
+                    <li><a href="#" data-view="view-business-users"><i class="fa-solid fa-users"></i> Quản lý nhân viên mua hàng</a></li>
+                    <li><a href="#" data-action="show-modal" data-modal="modal-cancel-account" class="danger-link"><i class="fa-solid fa-user-xmark"></i> Hủy tài khoản</a></li>
+                </ul>
+            </details>
+
+            <details class="module" open>
+                <summary>Khối Nghiệp vụ B2B</summary>
+                <ul>
+                    <li><a href="#" data-view="view-b2b-products"><i class="fa-solid fa-store"></i> Sản phẩm B2B</a></li>
+                    <li><a href="#" data-action="go-cart"><i class="fa-solid fa-cart-plus"></i> Giỏ hàng B2B (<span id="cart-count-b2b">0</span>)</a></li>
+                    <li><a href="#" data-view="view-bulk-order"><i class="fa-solid fa-shopping-cart"></i> Đặt hàng số lượng lớn</a></li>
+                    <li><a href="#" data-view="view-debt"><i class="fa-solid fa-file-invoice-dollar"></i> Xem công nợ doanh nghiệp</a></li>
+                    <li><a href="#" data-view="view-b2b-support"><i class="fa-solid fa-headset"></i> Hỗ trợ doanh nghiệp</a></li>
+                </ul>
+            </details>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" data-action="logout"><i class="fa-solid fa-sign-out-alt"></i> Đăng xuất</button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- SIDEBAR CHO ADMIN -->
+    <aside class="sidebar" id="sidebar-admin" style="display: none;">
+        <div class="brand">
+            <h2><i class="fa-solid fa-crown"></i> CheeseComputer</h2>
+            <div class="user-role">Quản trị viên</div>
+        </div>
+
+        <nav class="system-menu">
+            <details class="module" open>
+                <summary>Khối Quản lý TK cá nhân</summary>
+                <ul>
+                    <li><a href="#" data-view="view-profile"><i class="fa-solid fa-user-pen"></i> Thay đổi thông tin cá nhân</a></li>
+                </ul>
+            </details>
+
+            <details class="module" open>
+                <summary>Khối Quản lý hệ thống</summary>
+                <ul>
+                    <li><a href="#" data-view="view-access-control"><i class="fa-solid fa-shield-halved"></i> Khóa/Cấm/Mở tài khoản</a></li>
+                    <li><a href="#" data-view="view-open-account"><i class="fa-solid fa-user-plus"></i> Mở tài khoản</a></li>
+                </ul>
+            </details>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" data-action="logout"><i class="fa-solid fa-sign-out-alt"></i> Đăng xuất</button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- SIDEBAR CHO QUẢN LÝ -->
+    <aside class="sidebar" id="sidebar-manager" style="display: none;">
+        <div class="brand">
+            <h2><i class="fa-solid fa-user-tie"></i> CheeseComputer</h2>
+            <div class="user-role">Quản lý</div>
+        </div>
+
+        <nav class="system-menu">
+            <details class="module" open>
+                <summary>Khối Quản lý TK cá nhân</summary>
+                <ul>
+                    <li><a href="#" data-view="view-profile"><i class="fa-solid fa-user-pen"></i> Thay đổi thông tin cá nhân</a></li>
+                </ul>
+            </details>
+
+            <details class="module" open>
+                <summary>Khối Quản lý hệ thống</summary>
+                <ul>
+                    <li><a href="#" data-view="view-manage-products"><i class="fa-solid fa-box-open"></i> Quản lý sản phẩm</a></li>
+                    <li><a href="#" data-view="view-manage-staff"><i class="fa-solid fa-users-gear"></i> Quản lý nhân viên</a></li>
+                    <li><a href="#" data-view="view-open-account"><i class="fa-solid fa-building-circle-plus"></i> Mở tài khoản doanh nghiệp</a></li>
+                </ul>
+            </details>
+
+            <details class="module" open>
+                <summary>Khối Thống kê & Báo cáo</summary>
+                <ul>
+                    <li><a href="#" data-view="view-reports"><i class="fa-solid fa-chart-line"></i> Xem báo cáo doanh thu</a></li>
+                    <li><a href="#" data-view="view-reports"><i class="fa-solid fa-chart-pie"></i> Xem báo cáo công nợ</a></li>
+                    <li><a href="#" data-view="view-create-import-report"><i class="fa-solid fa-file-import"></i> Tạo báo cáo nhập kho</a></li>
+                    <li><a href="#" data-view="view-stock-report"><i class="fa-solid fa-warehouse"></i> Tạo báo cáo tồn kho</a></li>
+                </ul>
+            </details>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" data-action="logout"><i class="fa-solid fa-sign-out-alt"></i> Đăng xuất</button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- SIDEBAR CHO NHÂN VIÊN KHO -->
+    <aside class="sidebar" id="sidebar-warehouse" style="display: none;">
+        <div class="brand">
+            <h2><i class="fa-solid fa-warehouse"></i> CheeseComputer</h2>
+            <div class="user-role">Nhân viên kho</div>
+        </div>
+
+        <nav class="system-menu">
+            <details class="module" open>
+                <summary>Khối Quản lý TK cá nhân</summary>
+                <ul>
+                    <li><a href="#" data-view="view-profile"><i class="fa-solid fa-user-pen"></i> Thay đổi thông tin cá nhân</a></li>
+                </ul>
+            </details>
+
+            <details class="module" open>
+                <summary>Khối Nghiệp vụ kho</summary>
+                <ul>
+                    <li><a href="#" data-view="view-inventory"><i class="fa-solid fa-boxes-stacked"></i> Kiểm tra tồn kho</a></li>
+                    <li><a href="#" data-view="view-incoming-goods"><i class="fa-solid fa-truck"></i> Nhập hàng</a></li>
+                    <li><a href="#" data-view="view-outgoing-goods"><i class="fa-solid fa-dolly"></i> Xuất hàng</a></li>
+                    <li><a href="#" data-view="view-stock-transfer"><i class="fa-solid fa-exchange-alt"></i> Chuyển kho</a></li>
+                    <li><a href="#" data-view="view-damaged-goods"><i class="fa-solid fa-exclamation-triangle"></i> Hàng hỏng/mất</a></li>
+                </ul>
+            </details>
+
+            <details class="module" open>
+                <summary>Khối Báo cáo kho</summary>
+                <ul>
+                    <li><a href="#" data-view="view-warehouse-reports"><i class="fa-solid fa-chart-bar"></i> Báo cáo tồn kho</a></li>
+                    <li><a href="#" data-view="view-movement-reports"><i class="fa-solid fa-chart-line"></i> Báo cáo nhập/xuất</a></li>
+                </ul>
+            </details>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" data-action="logout"><i class="fa-solid fa-sign-out-alt"></i> Đăng xuất</button>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar" id="main-topbar" style="display: none;">
+            <div class="actor-info">
+                <span>Người dùng: <strong id="topbar-user">Admin</strong></span>
+                <span> | Quyền: <strong id="topbar-role">Quản trị viên</strong></span>
+            </div>
+            <div class="actor-status"><span>Trạng thái: <strong id="topbar-status">Đang hoạt động</strong></span></div>
+        </header>
+
+        <div class="workspace">
+
+            <!-- PUBLIC VIEWS - Giao diện công khai -->
+            <div id="view-public-store" class="page-view public-view" style="display: block;">
+                <div class="hero-section">
+                    <h1 class="hero-title">Chào mừng đến với CheeseComputer</h1>
+                    <p class="hero-subtitle">Nơi cung cấp các sản phẩm công nghệ chất lượng cao với giá cả hợp lý</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary" data-view="view-public-products">Xem sản phẩm</button>
+                        <button class="btn-secondary" data-action="show-login-modal">Đăng nhập để mua hàng</button>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-truck"></i>
+                        <h3>Giao hàng tận nơi</h3>
+                        <p>Miễn phí giao hàng trong nội thành</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-shield"></i>
+                        <h3>Bảo hành chính hãng</h3>
+                        <p>Bảo hành lên đến 36 tháng</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-headset"></i>
+                        <h3>Hỗ trợ 24/7</h3>
+                        <p>Tư vấn kỹ thuật chuyên nghiệp</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <h3>Thanh toán linh hoạt</h3>
+                        <p>Nhiều phương thức thanh toán</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-public-products" class="page-view public-view" style="display: none;">
+                <div class="usecase-container">
+                    <div class="header-flex">
+                        <h2 class="page-title" style="border:none; margin:0;">Cửa hàng sản phẩm</h2>
+                        <div class="search-row">
+                            <input id="public-search-product-input" type="text" class="form-control" placeholder="Tìm tên sản phẩm...">
+                            <button id="public-search-product-btn" class="btn-save"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <div id="public-store-product-grid" class="product-grid"></div>
+                </div>
+            </div>
+
+            <div id="view-public-about" class="page-view public-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Về CheeseComputer</h2>
+                    <div class="about-content">
+                        <div class="about-section">
+                            <h3>Giới thiệu</h3>
+                            <p>CheeseComputer là đơn vị cung cấp các sản phẩm công nghệ hàng đầu Việt Nam, chuyên cung cấp máy tính, linh kiện và phụ kiện chất lượng cao.</p>
+                        </div>
+                        <div class="about-section">
+                            <h3>Tầm nhìn</h3>
+                            <p>Trở thành nhà cung cấp giải pháp công nghệ toàn diện hàng đầu Đông Nam Á.</p>
+                        </div>
+                        <div class="about-section">
+                            <h3>Giá trị cốt lõi</h3>
+                            <ul>
+                                <li>Chất lượng sản phẩm vượt trội</li>
+                                <li>Dịch vụ khách hàng tận tâm</li>
+                                <li>Giá cả cạnh tranh</li>
+                                <li>Đổi mới công nghệ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-public-contact" class="page-view public-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Liên hệ với chúng tôi</h2>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fa-solid fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Địa chỉ</h4>
+                                    <p>123 Đường ABC, Quận XYZ, TP.HCM</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <div>
+                                    <h4>Điện thoại</h4>
+                                    <p>1900 XXX XXX</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@cheesecomputer.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fa-solid fa-clock"></i>
+                                <div>
+                                    <h4>Giờ làm việc</h4>
+                                    <p>8:00 - 18:00 (Thứ 2 - Chủ nhật)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <h3>Gửi tin nhắn</h3>
+                            <form id="contact-form">
+                                <div class="form-group">
+                                    <label>Họ tên</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tiêu đề</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nội dung</label>
+                                    <textarea class="form-control" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn-save full-width-btn">Gửi tin nhắn</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERSONAL CUSTOMER VIEWS - Giao diện khách hàng cá nhân -->
+            <div id="view-store-front" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <div class="header-flex">
+                        <h2 class="page-title" style="border:none; margin:0;">Cửa hàng</h2>
+                        <div class="search-row"><input id="search-product-input" type="text" class="form-control" placeholder="Tìm tên sản phẩm..."><button id="search-product-btn" class="btn-save"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+                    </div>
+                    <div id="store-product-grid" class="product-grid"></div>
+                </div>
+            </div>
+
+            <div id="view-order-history" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Lịch sử đơn hàng</h2>
+                    <table class="data-table">
+                        <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+                        <tbody id="order-history-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BUSINESS CUSTOMER VIEWS - Giao diện khách hàng doanh nghiệp -->
+            <div id="view-business-profile" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Thông tin doanh nghiệp</h2>
+                    <div class="profile-grid">
+                        <div class="form-card">
+                            <h3>Thông tin công ty</h3>
+                            <form id="business-profile-form">
+                                <div class="form-group"><label>Tên công ty</label><input id="business-name" type="text" class="form-control" required></div>
+                                <div class="form-group"><label>Mã số thuế</label><input id="business-tax" type="text" class="form-control" required></div>
+                                <div class="form-group"><label>Địa chỉ</label><textarea id="business-address" class="form-control" required></textarea></div>
+                                <div class="form-group"><label>Người đại diện</label><input id="business-rep" type="text" class="form-control" required></div>
+                                <button type="submit" class="btn-save">Cập nhật</button>
+                            </form>
+                        </div>
+                        <div class="form-card">
+                            <h3>Thông tin liên hệ</h3>
+                            <form id="business-contact-form">
+                                <div class="form-group"><label>Email công ty</label><input id="business-email" type="email" class="form-control" required></div>
+                                <div class="form-group"><label>Số điện thoại</label><input id="business-phone" type="text" class="form-control" required></div>
+                                <div class="form-group"><label>Website</label><input id="business-website" type="url" class="form-control"></div>
+                                <button type="submit" class="btn-save">Cập nhật</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-business-users" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <div class="header-flex">
+                        <h2 class="page-title" style="border:none; margin:0;">Quản lý nhân viên mua hàng</h2>
+                        <button class="btn-save btn-add" data-action="add-business-user">Thêm nhân viên</button>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Họ tên</th><th>Email</th><th>Chức vụ</th><th>Quyền mua hàng</th><th>Thao tác</th></tr></thead>
+                        <tbody id="business-users-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-b2b-products" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Sản phẩm dành cho doanh nghiệp</h2>
+                    <div class="b2b-notice">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <span>Giá ưu đãi cho đơn hàng từ 5 sản phẩm trở lên. Liên hệ hotline để được tư vấn tốt nhất.</span>
+                    </div>
+                    <div id="b2b-product-grid" class="product-grid"></div>
+                </div>
+            </div>
+
+            <div id="view-bulk-order" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Đặt hàng số lượng lớn</h2>
+                    <form id="bulk-order-form">
+                        <div class="form-group">
+                            <label>Mô tả yêu cầu</label>
+                            <textarea class="form-control" rows="4" placeholder="Mô tả chi tiết sản phẩm và số lượng cần mua..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Số lượng dự kiến</label>
+                                <input type="number" class="form-control" placeholder="Tổng số lượng" required>
+                            </div>
+                            <div class="form-group half">
+                                <label>Ngân sách (VNĐ)</label>
+                                <input type="number" class="form-control" placeholder="Ngân sách dự kiến" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Thời hạn giao hàng</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn-save full-width-btn">Gửi yêu cầu báo giá</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-b2b-support" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Hỗ trợ doanh nghiệp</h2>
+                    <div class="support-grid">
+                        <div class="support-card">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <h3>Tư vấn viên chuyên dụng</h3>
+                            <p>Liên hệ hotline: 1900 XXX XXX (nhánh 2)</p>
+                        </div>
+                        <div class="support-card">
+                            <i class="fa-solid fa-handshake"></i>
+                            <h3>Hợp đồng khung</h3>
+                            <p>Đàm phán giá cả và điều kiện hợp tác</p>
+                        </div>
+                        <div class="support-card">
+                            <i class="fa-solid fa-truck"></i>
+                            <h3>Giao hàng tận nơi</h3>
+                            <p>Dịch vụ giao hàng chuyên nghiệp cho doanh nghiệp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WAREHOUSE STAFF VIEWS - Giao diện nhân viên kho -->
+            <div id="view-inventory" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <div class="header-flex">
+                        <h2 class="page-title" style="border:none; margin:0;">Kiểm tra tồn kho</h2>
+                        <div class="search-row">
+                            <input id="inventory-search-input" type="text" class="form-control" placeholder="Tìm sản phẩm...">
+                            <button id="inventory-search-btn" class="btn-save"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Mã SP</th><th>Tên sản phẩm</th><th>Tồn kho</th><th>Vị trí</th><th>Trạng thái</th></tr></thead>
+                        <tbody id="inventory-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-incoming-goods" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Nhập hàng vào kho</h2>
+                    <form id="incoming-goods-form">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Mã phiếu nhập</label>
+                                <input type="text" class="form-control" value="PN" readonly>
+                            </div>
+                            <div class="form-group half">
+                                <label>Ngày nhập</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nhà cung cấp</label>
+                            <input type="text" class="form-control" placeholder="Tên đơn vị giao hàng..." required>
+                        </div>
+                        <table class="data-table incoming-table">
+                            <thead><tr><th>Sản phẩm</th><th>Số lượng</th><th>Đơn giá</th><th>Vị trí</th></tr></thead>
+                            <tbody id="incoming-products-body">
+                                <tr>
+                                    <td><input type="text" class="form-control" placeholder="Tên SP"></td>
+                                    <td><input type="number" class="form-control" placeholder="0"></td>
+                                    <td><input type="number" class="form-control" placeholder="0"></td>
+                                    <td><input type="text" class="form-control" placeholder="Kệ A-01"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button type="submit" class="btn-save">Xác nhận nhập kho</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-outgoing-goods" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Xuất hàng khỏi kho</h2>
+                    <form id="outgoing-goods-form">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Mã phiếu xuất</label>
+                                <input type="text" class="form-control" value="PX" readonly>
+                            </div>
+                            <div class="form-group half">
+                                <label>Ngày xuất</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Lý do xuất</label>
+                            <select class="form-control" required>
+                                <option>Đơn hàng bán lẻ</option>
+                                <option>Đơn hàng doanh nghiệp</option>
+                                <option>Chuyển kho</option>
+                                <option>Trả hàng</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mã đơn hàng</label>
+                            <input type="text" class="form-control" placeholder="Nhập mã đơn hàng..." required>
+                        </div>
+                        <table class="data-table outgoing-table">
+                            <thead><tr><th>Sản phẩm</th><th>Số lượng xuất</th><th>Vị trí lấy</th></tr></thead>
+                            <tbody id="outgoing-products-body">
+                                <tr>
+                                    <td><input type="text" class="form-control" placeholder="Tên SP"></td>
+                                    <td><input type="number" class="form-control" placeholder="0"></td>
+                                    <td><input type="text" class="form-control" placeholder="Kệ A-01"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button type="submit" class="btn-save">Xác nhận xuất kho</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-warehouse-reports" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Báo cáo tồn kho</h2>
+                    <div class="report-grid">
+                        <div class="report-card">
+                            <h3>Tổng sản phẩm</h3>
+                            <p id="total-products">1,250</p>
+                        </div>
+                        <div class="report-card">
+                            <h3>Hàng tồn kho</h3>
+                            <p id="stock-value">850,000,000 đ</p>
+                        </div>
+                        <div class="report-card">
+                            <h3>Hàng sắp hết</h3>
+                            <p id="low-stock">12 sản phẩm</p>
+                        </div>
+                        <div class="report-card">
+                            <h3>Hàng quá hạn</h3>
+                            <p id="expired-stock">3 sản phẩm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-profile" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Hồ sơ cá nhân</h2>
+                    <div class="profile-grid">
+                        <div class="form-card">
+                            <h3>Cập nhật thông tin</h3>
+                            <form id="profile-form">
+                                <div class="form-group"><label>Họ và tên</label><input id="profile-name" type="text" class="form-control" required></div>
+                                <div class="form-group"><label>Email</label><input id="profile-email" type="email" class="form-control" required></div>
+                                <div class="form-group"><label>Số điện thoại</label><input id="profile-phone" type="text" class="form-control"></div>
+                                <button type="submit" class="btn-save">Cập nhật</button>
+                            </form>
+                        </div>
+                        <div class="form-card">
+                            <h3>Đổi mật khẩu</h3>
+                            <form id="password-form">
+                                <div class="form-group"><label>Mật khẩu cũ</label><input id="password-old" type="password" class="form-control"></div>
+                                <div class="form-group"><label>Mật khẩu mới</label><input id="password-new" type="password" class="form-control"></div>
+                                <button type="submit" class="btn-danger">Lưu mật khẩu</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-checkout" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Thanh toán đơn hàng</h2>
+                    <div class="checkout-grid">
+                        <div id="checkout-cart-items" class="cart-items"></div>
+                        <div class="checkout-form">
+                            <form id="checkout-form">
+                                <div class="form-group"><label>Địa chỉ giao hàng</label><textarea id="checkout-address" class="form-control" placeholder="Số nhà, tên đường..." required></textarea></div>
+                                <div class="form-group"><label>Hình thức thanh toán</label><select id="checkout-payment" class="form-control"><option>Thanh toán khi nhận hàng</option><option>Chuyển khoản</option></select></div>
+                                <div class="summary-box"><span>Tổng cộng:</span><strong id="checkout-total">0 đ</strong></div>
+                                <button type="submit" class="btn-save full-width-btn">XÁC NHẬN ĐẶT HÀNG</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-pre-order" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Đặt trước sản phẩm</h2>
+                    <div class="checkout-grid">
+                        <div class="cart-items">
+                            <div class="product-card highlight-card">
+                                <span class="badge" style="background:#3b82f6; color:white;">SẮP RA MẮT</span>
+                                <h3>Card đồ họa NVIDIA RTX 5090</h3>
+                                <p class="price">Giá dự kiến: 55.000.000 đ</p>
+                                <p>Đặt trước để nhận báo giá và lịch giao hàng sớm nhất.</p>
+                            </div>
+                        </div>
+                        <div class="checkout-form">
+                            <form id="preorder-form">
+                                <div class="form-group"><label>Họ tên</label><input type="text" id="preorder-name" class="form-control" required></div>
+                                <div class="form-group"><label>Số điện thoại</label><input type="text" id="preorder-phone" class="form-control" required></div>
+                                <div class="form-group"><label>Số tiền đặt cọc (VNĐ)</label><input type="number" id="preorder-deposit" class="form-control" value="5000000" required></div>
+                                <button type="submit" class="btn-save full-width-btn">GỬI YÊU CẦU ĐẶT TRƯỚC</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-warranty" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Yêu cầu bảo hành</h2>
+                    <form id="warranty-form">
+                        <div class="form-row">
+                            <div class="form-group half"><label>Mã hóa đơn</label><input type="text" id="warranty-order" class="form-control" required></div>
+                            <div class="form-group half"><label>Số S/N máy</label><input type="text" id="warranty-sn" class="form-control" required></div>
+                        </div>
+                        <div class="form-group"><label>Mô tả tình trạng lỗi</label><textarea id="warranty-note" class="form-control" rows="3" required></textarea></div>
+                        <button type="submit" class="btn-save">Gửi yêu cầu bảo hành</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-chat-support" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Hỗ trợ trực tuyến</h2>
+                    <div class="chat-container">
+                        <div id="chat-history" class="chat-history"></div>
+                        <div class="chat-input-area"><input id="chat-input" type="text" class="form-control" placeholder="Nhập tin nhắn..."><button id="chat-send" class="btn-save">Gửi</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-debt" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <div class="header-flex"><h2 class="page-title" style="border:none; margin:0;">Công nợ doanh nghiệp</h2><button class="btn-export" data-action="toast" data-msg="Đã xuất tệp công nợ!">Xuất Excel</button></div>
+                    <table class="data-table">
+                        <thead><tr><th>Mã DN</th><th>Tên công ty</th><th>Số nợ</th><th>Hạn trả</th></tr></thead>
+                        <tbody id="debt-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-manage-products" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <div class="header-flex">
+                        <h2 class="page-title" style="border:none; margin:0;">Danh sách sản phẩm</h2>
+                        <button class="btn-save btn-add" data-action="new-product">Thêm sản phẩm mới</button>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Mã SP</th><th>Tên sản phẩm</th><th>Giá bán</th><th>Thao tác</th></tr></thead>
+                        <tbody id="product-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-product-form" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title" id="product-form-title">Thêm sản phẩm mới</h2>
+                    <form id="product-form">
+                        <div class="form-row">
+                            <div class="form-group half"><label>Tên SP</label><input id="product-name" type="text" class="form-control" required></div>
+                            <div class="form-group half"><label>Mã SKU</label><input id="product-code" type="text" class="form-control" required></div>
+                        </div>
+                        <div class="form-group"><label>Giá bán (VNĐ)</label><input id="product-price" type="number" class="form-control" required></div>
+                        <button type="submit" class="btn-save">Lưu dữ liệu</button>
+                        <button type="button" class="btn-save btn-secondary" data-action="cancel-edit">Quay lại</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-manage-staff" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <div class="header-flex">
+                        <h2 class="page-title" style="border:none; margin:0;">Danh sách nhân viên</h2>
+                        <button class="btn-save btn-add" data-action="new-staff">Thêm nhân viên</button>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Mã NV</th><th>Họ tên</th><th>Quyền hạn</th><th>Thao tác</th></tr></thead>
+                        <tbody id="staff-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-staff-form" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title" id="staff-form-title">Thêm nhân viên mới</h2>
+                    <form id="staff-form">
+                        <div class="form-row">
+                            <div class="form-group half"><label>Họ tên</label><input id="staff-name" type="text" class="form-control" required></div>
+                            <div class="form-group half"><label>Email</label><input id="staff-email" type="email" class="form-control" required></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half"><label>Quyền hạn</label><select id="staff-role" class="form-control"><option>Quản lý</option><option>Kho</option></select></div>
+                            <div class="form-group half"><label>Mật khẩu</label><input id="staff-password" type="password" class="form-control" required></div>
+                        </div>
+                        <button type="submit" class="btn-save">Lưu thông tin</button>
+                        <button type="button" class="btn-save btn-secondary" data-action="cancel-edit">Quay lại</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-create-import-report" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Lập Phiếu Nhập Kho</h2>
+                    <form id="import-report-form">
+                        <div class="form-row">
+                            <div class="form-group half"><label>Nhà cung cấp</label><input id="import-supplier" type="text" class="form-control" placeholder="Tên đơn vị giao hàng..." required></div>
+                            <div class="form-group half"><label>Ngày nhập</label><input id="import-date" type="date" class="form-control" required></div>
+                        </div>
+                        <table class="data-table import-table">
+                            <thead><tr><th>Tên sản phẩm</th><th>Số lượng</th><th>Đơn giá nhập</th></tr></thead>
+                            <tbody id="import-products-body">
+                                <tr>
+                                    <td><input type="text" class="form-control" placeholder="Tên SP"></td>
+                                    <td><input type="number" class="form-control" placeholder="0"></td>
+                                    <td><input type="number" class="form-control" placeholder="0"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button type="submit" class="btn-save">Lưu & Xuất báo cáo</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-stock-report" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Báo cáo tồn kho</h2>
+                    <div class="report-grid">
+                        <div class="report-card"><h3>Tổng số mặt hàng</h3><p id="stock-total">257</p></div>
+                        <div class="report-card"><h3>Giá trị tồn kho</h3><p id="stock-value">850.000.000 đ</p></div>
+                        <div class="report-card"><h3>Sản phẩm sắp hết</h3><p id="stock-low">12 sản phẩm</p></div>
+                    </div>
+                    <div class="header-flex" style="margin-top: 25px;">
+                        <button class="btn-save" data-action="toast" data-msg="Báo cáo tồn kho đã được xuất!">Xuất báo cáo tồn kho</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-reports" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Thống kê dữ liệu</h2>
+                    <div class="report-grid">
+                        <div class="report-card"><h3>Doanh thu</h3><p id="report-sales">0 đ</p></div>
+                        <div class="report-card"><h3>Công nợ</h3><p id="report-debt">0 đ</p></div>
+                        <div class="report-card"><h3>Nhập kho</h3><p id="report-stock">12 sản phẩm mới</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-access-control" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Quản lý truy cập tài khoản</h2>
+                    <div class="header-flex" id="access-control-actions" style="justify-content: space-between; gap: 10px; margin-bottom: 20px;">
+                        <button class="btn-save access-open-account-btn admin-only" data-view="view-open-account">Mở tài khoản</button>
+                        <button class="btn-save access-open-account-btn manager-only" data-view="view-open-account">Mở tài khoản doanh nghiệp</button>
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Email</th><th>Loại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                        <tbody id="access-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-open-account" class="page-view" style="display: none;">
+                <div class="usecase-container">
+                    <h2 class="page-title">Mở tài khoản mới</h2>
+                    <form id="open-account-form" class="form-grid">
+                        <div class="form-group"><label>Họ tên</label><input id="open-account-name" type="text" class="form-control" required></div>
+                        <div class="form-group"><label>Email</label><input id="open-account-email" type="email" class="form-control" required></div>
+                        <div class="form-group"><label>Mật khẩu</label><input id="open-account-password" type="password" class="form-control" required></div>
+                        <div class="form-group" id="open-account-role-group">
+                            <label>Loại tài khoản</label>
+                            <select id="open-account-role" class="form-control">
+                                <option value="business">Khách hàng doanh nghiệp</option>
+                                <option value="personal">Khách hàng cá nhân</option>
+                                <option value="warehouse">Nhân viên kho</option>
+                                <option value="manager">Quản lý</option>
+                            </select>
+                        </div>
+                        <div class="form-actions full-width">
+                            <button type="submit" class="btn-save full-width-btn">Tạo tài khoản</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-auth" class="page-view" style="display: none;">
+                <div class="usecase-container auth-box">
+                    <h2 class="page-title" id="auth-title">Đăng nhập</h2>
+                    <form id="auth-form">
+                        <div class="form-group"><label>Email</label><input id="auth-email" type="email" class="form-control" required></div>
+                        <div class="form-group"><label>Mật khẩu</label><input id="auth-password" type="password" class="form-control" required></div>
+                        <div id="auth-register-fields" style="display:none;">
+                            <div class="form-group"><label>Họ tên</label><input id="auth-name" type="text" class="form-control"></div>
+                            <div class="form-group"><label>Xác nhận mật khẩu</label><input id="auth-password-confirm" type="password" class="form-control"></div>
+                        </div>
+                        <button type="submit" class="btn-save full-width-btn" id="auth-submit">Đăng nhập</button>
+                        <div class="auth-footer"><span id="auth-toggle-label">Chưa có tài khoản?</span> <a href="#" id="auth-toggle">Đăng ký</a></div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal-delete" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Xác nhận xóa?</h3>
+            <p>Hành động này sẽ xóa vĩnh viễn dữ liệu khỏi hệ thống.</p>
+            <div class="modal-actions">
+                <button class="btn-save btn-close-modal btn-secondary">Hủy</button>
+                <button class="btn-danger" data-action="confirm">Đồng ý xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cancel-account" class="modal-overlay">
+        <div class="modal-box">
+            <h3 style="color:#ef4444;">Hủy tài khoản?</h3>
+            <p>Tất cả dữ liệu của bạn sẽ bị xóa vĩnh viễn.</p>
+            <div class="modal-actions">
+                <button class="btn-save btn-close-modal">Giữ lại</button>
+                <button class="btn-danger" data-action="cancel-account">Xác nhận hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-ban-account" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Đình chỉ tài khoản?</h3>
+            <p>Người dùng này sẽ không thể đăng nhập lại.</p>
+            <div class="modal-actions">
+                <button class="btn-save btn-close-modal">Quay lại</button>
+                <button class="btn-danger" data-action="confirm-ban">Xác nhận cấm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
